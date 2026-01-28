@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clinic Details</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header style="display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <h1 id="clinic-name"></h1>
+      <p id="summary"></p>
+    </div>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <div id="manage-section"></div>
+
+  <main>
+    <table id="medicine-table">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Quantity</th>
+          <th>Expiry Date</th>
+          <th>Days Left</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/clinic.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,596 @@
+/* =========================
+   ROOT VARIABLES
+   ========================= */
+:root {
+  --green: #2ecc71;
+  --yellow: #f1c40f;
+  --red: #e74c3c;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --text: #2c3e50;
+  --muted: #7f8c8d;
+  --primary: #0f4c75;
+  --primary-light: #3282b8;
+}
+
+/* =========================
+   RESET
+   ========================= */
+* {
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+   ========================= */
+body {
+  margin: 0;
+  padding: 30px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #f4f9fc, var(--bg));
+  color: var(--text);
+}
+
+/* =========================
+   LINKS
+   ========================= */
+a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================
+   APP HEADER (APOLLO STYLE)
+   ========================= */
+.app-header {
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  padding: 24px 32px;
+  border-radius: 14px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.app-header p {
+  margin: 6px 0 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  background: white;
+  color: var(--primary);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #e6f2fa;
+}
+
+/* =========================
+   SECTION HEADINGS
+   ========================= */
+.section-title {
+  margin: 40px 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* =========================
+   CLINIC CARDS
+   ========================= */
+.clinic-card {
+  background: var(--card);
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border-left: 10px solid;
+  box-shadow: 0 10px 30px rgba(15, 76, 117, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clinic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(15, 76, 117, 0.15);
+}
+
+.clinic-card h2,
+.clinic-card h3 {
+  margin: 0 0 8px 0;
+}
+
+.clinic-card p {
+  margin: 0 0 10px 0;
+  color: var(--muted);
+}
+
+/* =========================
+   RISK COLORS
+   ========================= */
+.safe {
+  border-color: var(--green);
+}
+
+.warning {
+  border-color: var(--yellow);
+}
+
+.critical {
+  border-color: var(--red);
+}
+
+/* =========================
+   LOGGED-IN CLINIC
+   ========================= */
+.my-clinic {
+  background: linear-gradient(135deg, #f0f7fc, #ffffff);
+  border-left-color: var(--primary);
+}
+
+/* YOU BADGE */
+.you-badge {
+  background: var(--primary-light);
+  color: white;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* PRIMARY BUTTON */
+.primary-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.primary-btn:hover {
+  background: #0b3c5d;
+}
+
+/* =========================
+   SUMMARY TEXT
+   ========================= */
+#summary {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* =========================
+   TABLE
+   ========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+th {
+  background: #eef1f6;
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+}
+
+td {
+  padding: 14px;
+  font-size: 14px;
+}
+
+/* TABLE ROW STATES */
+tr.safe td {
+  background: #eafaf1;
+}
+
+tr.warning td {
+  background: #fff8e1;
+}
+
+tr.critical td {
+  background: #fdecea;
+}
+
+/* =========================
+   FORMS
+   ========================= */
+.form-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form-row input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  min-width: 150px;
+}
+
+.form-row input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(50, 130, 184, 0.15);
+}
+
+/* DATE PICKER */
+.date-wrapper {
+  position: relative;
+}
+
+.date-wrapper input[type="date"] {
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.calendar-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.6;
+  font-size: 16px;
+}
+
+/* FORM BUTTON */
+.form-row button {
+  padding: 10px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-row button:hover {
+  background: #0b3c5d;
+}
+
+/* =========================
+   LOGIN PAGE LAYOUT
+   ========================= */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(15, 76, 117, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(50, 130, 184, 0.12), transparent 40%),
+    linear-gradient(180deg, #f4f9fc, #eef3f8);
+}
+
+/* HEADER CENTERED */
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0;
+  color: #0f4c75;
+}
+
+.login-header p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #5f6f7f;
+}
+
+/* LOGIN CARD WRAPPER */
+.login-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* LOGIN CARD */
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  animation: fadeUp 0.6s ease;
+}
+
+/* DEMO TEXT */
+.demo-text {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+/* SMOOTH ENTRY */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   ADVANCED BACKGROUND FX
+   ========================= */
+
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  background-repeat: no-repeat;
+  animation: floatBg 18s linear infinite;
+}
+
+/* BLUE MEDICAL GLOW */
+.login-page::before {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(15, 76, 117, 0.18), transparent 35%),
+    radial-gradient(circle at 70% 60%, rgba(50, 130, 184, 0.18), transparent 35%);
+}
+
+/* SECONDARY SOFT LAYER */
+.login-page::after {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(100, 181, 246, 0.12), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(144, 202, 249, 0.12), transparent 40%);
+  animation-duration: 26s;
+}
+
+/* FLOATING EFFECT */
+@keyframes floatBg {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-40px) translateX(30px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+/* SUBTLE GRAIN (PREMIUM FEEL) */
+.login-page {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+    repeating-radial-gradient(
+      circle at 0 0,
+      rgba(0,0,0,0.015),
+      rgba(0,0,0,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* =========================
+   APOLLO-INSPIRED THEME
+   ========================= */
+/* ...existing code... */
+
+body {
+  background: linear-gradient(180deg, #f4f9fc, #f5f7fa);
+}
+
+/* ⬇⬇⬇ PASTE NEW EFFECTS BELOW THIS LINE ⬇⬇⬇ */
+
+/* LOGIN PAGE ADVANCED BACKGROUND */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(50,130,184,0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(15,76,117,0.18), transparent 45%),
+    linear-gradient(180deg, #f4f9fc, #eef3f7);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(50,130,184,0.25), transparent 65%);
+  filter: blur(80px);
+  animation: floatGlow 18s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+.login-page::before {
+  top: 15%;
+  left: 10%;
+}
+
+.login-page::after {
+  bottom: 15%;
+  right: 12%;
+  animation-delay: 6s;
+}
+
+@keyframes floatGlow {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(-40px) translateX(30px);
+  }
+}
+
+/* LOGIN HEADER */
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+  z-index: 1;
+  animation: fadeSlideDown 0.9s ease forwards;
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOGIN CARD */
+.login-card {
+  width: 420px;
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================
+   LOGIN PAGE ADVANCED EFFECTS
+   ============================ */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Soft animated medical gradient */
+  background: radial-gradient(circle at 20% 30%, rgba(50,130,184,0.15), transparent 40%),
+              radial-gradient(circle at 80% 70%, rgba(15,76,117,0.15), transparent 40%),
+              linear-gradient(180deg, #f4f9fc, #eef4f8);
+
+  animation: bgMove 18s ease-in-out infinite alternate;
+}
+
+/* Background motion */
+@keyframes bgMove {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+/* Center header */
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: fadeDown 1s ease;
+}
+
+.login-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f4c75;
+}
+
+.login-header p {
+  color: #5f7d95;
+  font-size: 15px;
+}
+
+/* Login card container */
+.login-container {
+  animation: fadeUp 1.2s ease;
+}
+
+/* Login card enhancement */
+.login-card {
+  width: 380px;
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+}
+
+/* Subtle card glow */
+.login-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  box-shadow: 0 0 60px rgba(50,130,184,0.15);
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Improve form spacing */
+.login-card .form-row {
+  margin-top: 14px;
+}
+
+/* Demo text */
+.demo-text {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #6b7f91;
+}

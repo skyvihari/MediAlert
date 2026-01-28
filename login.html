@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MediAlert | Login</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-page">
+
+  <!-- CENTERED HEADER -->
+  <header class="login-header">
+    <h1>🩺 MediAlert</h1>
+    <p>NGO / Hospital Access Portal</p>
+  </header>
+
+  <!-- CENTERED LOGIN CARD -->
+  <div class="login-container">
+    <div class="clinic-card critical login-card">
+      <h2>Hospital Login</h2>
+      <p>Authorized NGO & Hospitals only</p>
+
+      <div class="form-row">
+        <label>Hospital</label>
+        <select id="hospital-select"></select>
+      </div>
+
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" />
+      </div>
+
+      <div class="form-row">
+        <button class="primary-btn" onclick="login()">Login</button>
+      </div>
+
+      <p class="demo-text">Demo password: <b>demo123</b></p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
